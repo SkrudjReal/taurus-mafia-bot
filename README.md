@@ -1,83 +1,83 @@
 # Taurus Mafia Bot — modern aiogram 3 rewrite
 
-Современная архитектура Telegram-бота Taurus Mafia под `uv`, Python 3.12+ и актуальный `aiogram 3.x`.
-Функционал приведён к исходному старому `bot.py` и дополнен новой рулеткой по командам `рулетка` / `/spin`.
+A modern architecture for the Taurus Mafia Telegram bot using `uv`, Python 3.12+, and current `aiogram 3.x`.
+Functionality matches the original legacy `bot.py` and adds a new roulette feature through `рулетка` / `/spin` commands.
 
-## Что внутри
+## What's included
 
-- `src/taurus_mafia_bot/main.py` — точка запуска, `Bot`, `Dispatcher`, dependency injection.
-- `src/taurus_mafia_bot/config.py` — настройки из `.env` через `pydantic-settings`.
-- `src/taurus_mafia_bot/db.py` — async SQLite слой на `aiosqlite` + миграции.
-- `src/taurus_mafia_bot/services/` — бизнес-логика:
-  - `economy.py` — пользователи, профиль, баланс, переводы, конвертация, админы;
-  - `shop.py` — динамический каталог бонусов магазина;
-  - `missions.py` — задания из `data/missions.json`, отчёты, подтверждение и награды;
-  - `roulette.py` — рулетка, список призов, шансы, гарантированные NFT и выдача выигрышей.
+- `src/taurus_mafia_bot/main.py` — entry point, `Bot`, `Dispatcher`, dependency injection.
+- `src/taurus_mafia_bot/config.py` — settings from `.env` through `pydantic-settings`.
+- `src/taurus_mafia_bot/db.py` — async SQLite layer using `aiosqlite` + migrations.
+- `src/taurus_mafia_bot/services/` — business logic:
+  - `economy.py` — users, profiles, balances, transfers, conversion, administrators;
+  - `shop.py` — dynamic shop bonus catalog;
+  - `missions.py` — missions from `data/missions.json`, reports, approval, and rewards;
+  - `roulette.py` — roulette, prize list, probabilities, guaranteed NFTs, and prize distribution.
 - `src/taurus_mafia_bot/routers/` — aiogram 3 routers:
-  - `start.py` — `/start`, `/help`, `/info`, `/id`, `.ид`, `/dev`, `/tw`, `/top`, `/convert`, профиль;
-  - `shop.py` — магазин, покупка бонусов, мои бонусы, заявки на использование, управление бонусами;
-  - `roulette.py` — `рулетка`, `/spin`, inline-прокрут;
-  - `admin.py` — `/tm`, `/tc`, `/admin`, `/apanel`, `/users`, `/user`, `/rass`, `-прокрут`, игровые награды;
-  - `missions.py` — `Мои задания`, отчёты, админ-подтверждение, создание заданий, импорт/экспорт, `/reset_missions`.
-- `tests/` — тесты экономики, конвертации, магазина, заданий и рулетки.
+  - `start.py` — `/start`, `/help`, `/info`, `/id`, `.ид`, `/dev`, `/tw`, `/top`, `/convert`, profile;
+  - `shop.py` — shop, bonus purchases, owned bonuses, usage requests, bonus management;
+  - `roulette.py` — `рулетка`, `/spin`, inline spins;
+  - `admin.py` — `/tm`, `/tc`, `/admin`, `/apanel`, `/users`, `/user`, `/rass`, `-прокрут`, game rewards;
+  - `missions.py` — `Мои задания` (“My missions”), reports, admin approval, mission creation, import/export, `/reset_missions`.
+- `tests/` — tests for the economy, conversion, shop, missions, and roulette.
 
-## Команды и функции
+## Commands and features
 
-### Пользовательские
+### User commands
 
-- `/start` — регистрация/обновление профиля и главное меню.
-- `/help` или `хелп` — меню помощи.
-- `/info` — ID текущего чата/топика.
-- `/id`, `.ид`, `/ид`, `.id` — ID пользователя: себя, пользователя в реплае или найденного по `@username`/ID.
-- `/dev` или `/developer` — контакт разработчика.
-- `/tw` — баланс.
-- `/top`, `/topt`, `топ` или `топ тауронов` — постраничный топ пользователей по `T` с inline-переключателем страниц и суммой всех тауронов.
-- `/convert` — конвертация `TC` в `T` по текущему курсу.
-- `Профиль` — карточка пользователя + инвентарь.
-- `Магазин` — каталог бонусов из админ-панели.
-- `Мои бонусы` — инвентарь с кнопками заявки на использование.
-- `Мои задания` — активные задания и отправка отчёта.
-- `рулетка` или `/spin` — показать рулетку, список призов и кнопку прокрута за `5 T`.
-- `/муу @user/ID сумма` или `/муу сумма` реплаем — перевод `T`.
-- `/буи @user/ID сумма` или `/буи сумма` реплаем — перевод `TC`.
+- `/start` — register/update a profile and open the main menu.
+- `/help` or `хелп` — help menu.
+- `/info` — current chat/topic ID.
+- `/id`, `.ид`, `/ид`, `.id` — user ID: yourself, the user in a reply, or a user found by `@username`/ID.
+- `/dev` or `/developer` — developer contact.
+- `/tw` — balance.
+- `/top`, `/topt`, `топ`, or `топ тауронов` — paginated user rankings by `T`, with inline page switching and the total sum of all Taurons.
+- `/convert` — convert `TC` to `T` at the current rate.
+- `Профиль` (“Profile”) — user card + inventory.
+- `Магазин` (“Shop”) — bonus catalog from the admin panel.
+- `Мои бонусы` (“My bonuses”) — inventory with usage request buttons.
+- `Мои задания` (“My missions”) — active missions and report submission.
+- `рулетка` or `/spin` — show the roulette, prize list, and spin button costing `5 T`.
+- `/муу @user/ID amount` or `/муу amount` as a reply — transfer `T`.
+- `/буи @user/ID amount` or `/буи amount` as a reply — transfer `TC`.
 
-### Админские
+### Administrator commands
 
-- `/tm @user/ID сумма` или `/tm сумма` реплаем — выдать/списать `T`.
-- `/tc @user/ID сумма` или `/tc сумма` реплаем — выдать/списать `TC`.
-- `/apanel` — админ-панель.
-- `/admin @user/ID` — переключить админку пользователю, доступно владельцу.
-- `/adm @user/ID` — алиас команды `/admin`.
-- `/users` — список пользователей.
-- `/user @user/ID` — карточка пользователя.
-- `/rass` — текстовая рассылка всем зарегистрированным пользователям с диагностикой ошибок доставки.
-- `/reset_missions` — вернуть выполненные задания в pending.
-- `-прокрут` — обнулить общий счётчик прокруток рулетки; только владелец.
-- `выдать т победителям 10` / `выдать тс участникам 5` — начисление наград по реплаю на сообщение игры с числовыми ID.
-- Управление бонусами в `/apanel`: список, добавление, удаление.
-- Управление заданиями в `/apanel`: список, создание одной строкой, импорт/экспорт JSON.
-- Подтверждение/отклонение отчётов по заданиям и заявок на использование бонусов через inline-кнопки.
+- `/tm @user/ID amount` or `/tm amount` as a reply — grant/deduct `T`.
+- `/tc @user/ID amount` or `/tc amount` as a reply — grant/deduct `TC`.
+- `/apanel` — admin panel.
+- `/admin @user/ID` — toggle a user's administrator access; available to the owner.
+- `/adm @user/ID` — alias for `/admin`.
+- `/users` — user list.
+- `/user @user/ID` — user card.
+- `/rass` — text broadcast to all registered users with delivery error diagnostics.
+- `/reset_missions` — return completed missions to pending.
+- `-прокрут` — reset the global roulette spin counter; owner only.
+- `выдать т победителям 10` / `выдать тс участникам 5` — grant rewards by replying to a game message containing numeric IDs (grant 10 T to winners / 5 TC to participants).
+- Bonus management in `/apanel`: list, add, delete.
+- Mission management in `/apanel`: list, single-line creation, JSON import/export.
+- Approve/reject mission reports and bonus usage requests using inline buttons.
 
-## Магазин и бонусы
+## Shop and bonuses
 
-- Магазин берёт бонусы из таблицы `shop_bonus_types`.
-- Добавление бонуса: `/apanel` → `Управление бонусами` → `Добавить бонус` → отправить `Название | Описание | Цена`.
-- Покупка списывает `T` и добавляет бонус в `user_prizes`.
-- Покупка бонусов отправляет уведомление только в дефолтный лог-топик `LOG_CHAT_ID`/`LOG_THREAD_ID`.
-- Заявки на использование бонусов отправляются только в отдельный топик `BONUS_REQUEST_LOG_CHAT_ID`/`BONUS_REQUEST_LOG_THREAD_ID`.
-- Админские действия (`/tm`, `/tc`, `/admin`, `/adm`, массовая выдача по игре) логируются в `ADMIN_ACTION_LOG_CHAT_ID`/`ADMIN_ACTION_LOG_THREAD_ID`.
-- Пользовательские передачи (`/муу`, `/буи`) логируются в `PLAYER_ACTION_LOG_CHAT_ID`/`PLAYER_ACTION_LOG_THREAD_ID`.
+- The shop loads bonuses from the `shop_bonus_types` table.
+- Add a bonus: `/apanel` → `Управление бонусами` (“Manage bonuses”) → `Добавить бонус` (“Add bonus”) → send `Name | Description | Price`.
+- A purchase deducts `T` and adds a bonus to `user_prizes`.
+- Bonus purchases send notifications only to the default log topic `LOG_CHAT_ID`/`LOG_THREAD_ID`.
+- Bonus usage requests are sent only to the separate topic `BONUS_REQUEST_LOG_CHAT_ID`/`BONUS_REQUEST_LOG_THREAD_ID`.
+- Administrator actions (`/tm`, `/tc`, `/admin`, `/adm`, bulk game rewards) are logged to `ADMIN_ACTION_LOG_CHAT_ID`/`ADMIN_ACTION_LOG_THREAD_ID`.
+- User transfers (`/муу`, `/буи`) are logged to `PLAYER_ACTION_LOG_CHAT_ID`/`PLAYER_ACTION_LOG_THREAD_ID`.
 
-## Рулетка
+## Roulette
 
-- Команды: `рулетка`, `/spin`.
-- Команды показывают список призов в expandable blockquote и кнопку `Крутить рулетку — 5 T`.
-- Обычные призы: `АТ-1`, `АТ-2`, `Снять варн`, `Тауроны`, `Преф-2`, `Покупка режима`, `Брак`, `Развод`, `VIP в Ирисе`, `Зазывала VIP`.
-- Специальные призы: `Telegram Premium` — 1%, `ТГ NFT` — 2%.
-- Каждый 50-й общий прокрут рулетки гарантированно выдаёт `ТГ NFT`; каждый 100-й общий прокрут также попадает в эту гарантию.
-- Приз `Тауроны` начисляет пользователю 3 `T`, остальные призы попадают в `Мои бонусы`.
+- Commands: `рулетка`, `/spin`.
+- The commands show a prize list in an expandable blockquote and the `Крутить рулетку — 5 T` (“Spin roulette — 5 T”) button.
+- Regular prizes: `АТ-1` (AT-1), `АТ-2` (AT-2), `Снять варн` (Remove warning), `Тауроны` (Taurons), `Преф-2` (Pref-2), `Покупка режима` (Mode purchase), `Брак` (Marriage), `Развод` (Divorce), `VIP в Ирисе` (Iris VIP), `Зазывала VIP` (Promoter VIP).
+- Special prizes: `Telegram Premium` — 1%, `ТГ NFT` (TG NFT) — 2%.
+- Every 50th global roulette spin guarantees `ТГ NFT` (TG NFT); every 100th global spin is also covered by this guarantee.
+- The `Тауроны` (Taurons) prize grants the user 3 `T`; other prizes appear in `Мои бонусы` (“My bonuses”).
 
-## Настройка
+## Setup
 
 ```bash
 cd ~/projects/mainstream/taurus-mafia-bot
@@ -85,12 +85,12 @@ cp .env.example .env
 nano .env
 ```
 
-Заполнить минимум:
+Fill in at least:
 
 ```dotenv
-BOT_TOKEN=токен_бота
-OWNER_ID=telegram_id_главного_админа
-ADMIN_IDS=telegram_id_главного_админа,telegram_id_ещё_админа
+BOT_TOKEN=bot_token
+OWNER_ID=primary_admin_telegram_id
+ADMIN_IDS=primary_admin_telegram_id,another_admin_telegram_id
 LOG_CHAT_ID=-1003333957923
 LOG_THREAD_ID=2215
 ADMIN_ACTION_LOG_CHAT_ID=-1003333957923
@@ -103,32 +103,32 @@ BONUS_REQUEST_LOG_CHAT_ID=-1003333957923
 BONUS_REQUEST_LOG_THREAD_ID=1
 ```
 
-По умолчанию значения захардкожены так же, как в legacy `bot.py`: обычные логи идут в `https://t.me/c/3333957923/2215`, рулетка отдельно в `https://t.me/c/3333957923/18657`, заявки на использование бонусов — в `https://t.me/c/3333957923/1`.
-Уведомления для админов/овнера в личные сообщения не дублируются; `ADMIN_IDS` используется для проверки доступа.
+By default, values are hardcoded as in the legacy `bot.py`: regular logs go to `https://t.me/c/3333957923/2215`, roulette logs separately to `https://t.me/c/3333957923/18657`, and bonus usage requests to `https://t.me/c/3333957923/1`.
+Notifications are not duplicated in private messages to administrators/the owner; `ADMIN_IDS` is used for access checks.
 
-## Запуск через uv
+## Running with uv
 
 ```bash
 uv sync
 uv run taurus-mafia-bot
 ```
 
-Альтернативно:
+Alternatively:
 
 ```bash
 uv run python -m taurus_mafia_bot
 ```
 
-## Тесты
+## Tests
 
 ```bash
 uv run pytest -q
 uv run python -m compileall -q src bot.py main.py
 ```
 
-## Старые файлы
+## Legacy files
 
-`bot.py` и `main.py` оставлены как тонкие совместимые entrypoint-обёртки, которые запускают новый пакетный код из `src/taurus_mafia_bot`.
+`bot.py` and `main.py` are retained as thin compatibility entry-point wrappers that start the new packaged code in `src/taurus_mafia_bot`.
 
-Старый монолит на aiogram 2.x больше не является рабочей архитектурой проекта, но пользовательский функционал портируется в текущую модульную архитектуру.
+The old aiogram 2.x monolith is no longer the project's working architecture, but user-facing functionality is being ported to the current modular architecture.
 # taurus-mafia-bot
